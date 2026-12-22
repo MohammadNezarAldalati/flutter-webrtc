@@ -191,6 +191,10 @@ public class MethodCallHandlerImpl implements MethodCallHandler, StateProvider {
     Log.d(TAG, errorMsg);
   }
 
+  boolean hasPeerConnections() {
+    return !mPeerConnectionObservers.isEmpty();
+  }
+
   void dispose() {
     for (int i = 0; i < renders.size(); i++) {
       FlutterRTCVideoRenderer renderer = renders.valueAt(i);
